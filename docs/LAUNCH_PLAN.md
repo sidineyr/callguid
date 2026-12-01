@@ -17,6 +17,8 @@ A compra única combina com conteúdo local e evita cobrar por uma recorrência 
 
 O preço de R$ 24,90 ainda não está cadastrado na Play Store. O aplicativo usa o preço e a moeda recebidos da loja. A compra Pro é não consumível, não renova e pode ser restaurada com a mesma conta Google. A área de compra fica separada da prática por um desafio para responsáveis; esse controle não substitui a revisão das regras para famílias.
 
+Para receber as vendas, configurar também a conta de comerciante e o perfil de recebimentos nas configurações de monetização do Play Console. Adicionar e verificar a conta bancária do titular; para recebimentos em BRL, ela precisa estar localizada no Brasil. Conferir os dados fiscais, a moeda, o calendário e os valores efetivos de repasse no console. O perfil usado para verificar a identidade no cadastro não significa que essa configuração de recebimentos já foi concluída.
+
 ## 2. Receita por coorte de instalações
 
 Premissas ilustrativas: R$ 24,90 por compra; comissão de 15% para desenvolvedor inscrito e qualificado no programa aplicável; sem impostos adicionais, estornos, suporte ou marketing. Confirmar taxa efetiva por país e programa. As mudanças regionais de 2026 impedem tratar uma comissão como universal. O cadastro custa US$ 25 uma vez, com valor em reais definido no pagamento.
@@ -116,6 +118,8 @@ Hipóteses iniciais, sem tratar como benchmarks: conversão visita→instalaçã
 - API: https://support.google.com/googleplay/android-developer/answer/11926878?hl=pt-BR
 - Pagamentos: https://support.google.com/googleplay/android-developer/answer/9858738?hl=pt-BR
 - Taxas: https://support.google.com/googleplay/android-developer/answer/112622?hl=pt-BR
+- Recebimentos do comerciante: https://support.google.com/googleplay/android-developer/answer/7161440?hl=pt-BR
+- Recebimento em BRL: https://support.google.com/googleplay/android-developer/answer/6106161?hl=pt-BR
 - Ficha: https://support.google.com/googleplay/android-developer/answer/9859152?hl=pt-BR
 - Público: https://support.google.com/googleplay/android-developer/answer/9867159?hl=pt-BR
 - Billing: https://developer.android.com/google/play/billing/release-notes
