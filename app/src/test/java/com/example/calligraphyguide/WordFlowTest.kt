@@ -155,8 +155,8 @@ class WordFlowTest {
 
     @Test fun packagedGlyphsComposePortugueseWordsWithAccentsAndOrderedPressureSamples() {
         val glyphs = StrokeRepository.glyphs(activity)
-        assertEquals(112, glyphs.size)
-        for (text in listOf("João", "coração", "criança", "Ação 123")) {
+        assertEquals(114, glyphs.size)
+        for (text in listOf("João", "coração", "criança", "Ação 123", "Joy!", "Tudo bem?")) {
             val drawing = StrokeRepository.drawing(activity, text)
             assertEquals(text, drawing.text)
             assertTrue(drawing.width > 0f)
@@ -169,5 +169,24 @@ class WordFlowTest {
                 assertTrue(stroke.all { point -> point.size == 8 && point.all { it.isFinite() } })
             }
         }
+    }
+
+    @Test fun dailyPromptsAllOpenRealPackagedModelsWithoutUnsupportedCharacters() {
+        click("Vamos escrever")
+        click("Frase do dia")
+        assertTrue(views().filterIsInstance<TextView>().any { it.text.toString()==PracticeLibrary.today() })
+        if(PracticeLibrary.today()=="Joy!") click("Observar a frase de hoje") else click("Joy!")
+        assertTrue(views().any { it is LetterAnimationView })
+        assertTrue(views().filterIsInstance<TextView>().any { it.text.toString()=="Joy!" })
+        PracticeLibrary.phrases.forEach { phrase ->
+            assertEquals(phrase,StrokeRepository.drawing(activity,phrase).text)
+        }
+    }
+
+    @Test fun freeAppDoesNotShowPurchaseOrAdvertisingPrivacyControls() {
+        click("Vamos escrever")
+        assertFalse(views().filterIsInstance<Button>().any { it.text.toString().contains("CallGuide Pro") })
+        click("Orientações e privacidade")
+        assertFalse(views().filterIsInstance<Button>().any { it.text.toString()=="Opções de privacidade dos anúncios" })
     }
 }
