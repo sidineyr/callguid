@@ -37,6 +37,7 @@ Os 35 avisos de lint incluem recursos não utilizados, sugestões KTX, strings n
 | Cadastro | Confirmar e-mails/contatos, identidade, termos e pagamento da conta no Google |
 | Assinatura oficial | Usar a chave de upload do responsável e decidir a continuidade do APK antigo com Play App Signing |
 | Produto Pro | Criar/ativar o produto, configurar preço/países e chave pública; recompilar com código maior se o 4 já tiver sido enviado |
+| Recebimentos | Configurar perfil de comerciante, dados fiscais, conta bancária e verificação dos repasses |
 | Compra licenciada | Testar aprovação, cancelamento, recusa, pendência, confirmação, restauração e reembolso pela faixa Play |
 | PDF no Android | Executar o teste instrumentado e abrir/imprimir o PDF em aparelho real |
 | Interface | Celular pequeno, tablet, rotação, caneta/dedo, retomada, fonte ampliada e TalkBack |
