@@ -22,3 +22,13 @@ local.properties
 *.pfx
 credenciais-envio.txt
 CallGuide_Chave_Upload_BACKUP_PRIVADO.zip
+
+# Credenciais e copias privadas de assinatura nunca entram no repositorio.
+*BACKUP_PRIVADO*.zip
+*Senha_PRIVADA.txt
+*Credenciais_PRIVADO.txt
+/assinatura-privada/
+*.key
+.env
+.env.*
+!.env.example
