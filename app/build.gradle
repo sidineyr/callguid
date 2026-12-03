@@ -6,21 +6,26 @@ plugins {
 android {
     namespace 'com.sidineyr.callguide'
     compileSdk 36
+    buildToolsVersion '36.0.0'
 
     defaultConfig {
         applicationId "com.sidineyr.callguide"
         minSdk 24
         targetSdk 36
-        versionCode 3
-        versionName "2.1.0"
+        versionCode providers.gradleProperty('releaseVersionCode').map { it.toInteger() }.getOrElse(4)
+        versionName "2.3.0"
         buildConfigField 'boolean', 'ADS_ENABLED', 'false'
-        buildConfigField 'String', 'PRIVACY_POLICY_URL', '"https://sidineyr.github.io/callguide/privacy/"'
+        buildConfigField 'String', 'PRIVACY_POLICY_URL', '"https://sidineyr.github.io/callguid/privacy/"'
         buildConfigField 'String', 'ADMOB_BANNER_ID', '"ca-app-pub-4924241177850142/2754584368"'
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix '.preview'
+            versionNameSuffix '-preview'
+        }
         release {
             buildConfigField 'boolean', 'ADS_PREVIEW', 'false'
             minifyEnabled false
@@ -34,7 +39,20 @@ android {
                 storeFile file(project.property('debugSigningStore'))
             }
         }
+        def uploadValues = ['CALLGUIDE_UPLOAD_STORE', 'CALLGUIDE_UPLOAD_STORE_PASSWORD',
+                            'CALLGUIDE_UPLOAD_KEY_ALIAS', 'CALLGUIDE_UPLOAD_KEY_PASSWORD']
+                .collect { providers.environmentVariable(it).getOrElse('') }
+        if (uploadValues.any { !it.isEmpty() }) {
+            if (uploadValues.any { it.isEmpty() }) throw new GradleException('All upload-signing variables are required')
+            upload {
+                storeFile file(uploadValues[0])
+                storePassword uploadValues[1]
+                keyAlias uploadValues[2]
+                keyPassword uploadValues[3]
+            }
+        }
     }
+    if (signingConfigs.findByName('upload') != null) buildTypes.release.signingConfig signingConfigs.upload
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -70,6 +88,14 @@ android {
             dimension 'distribution'
             buildConfigField 'boolean', 'ADS_PREVIEW', 'false'
         }
+        play {
+            dimension 'distribution'
+            buildConfigField 'boolean', 'ADS_PREVIEW', 'false'
+            // Public licensing key from Play Console, never a service-account secret.
+            def billingKey = providers.environmentVariable('CALLGUIDE_PLAY_PUBLIC_KEY').getOrElse('')
+            if (!(billingKey ==~ /[A-Za-z0-9+\/=]*/)) throw new GradleException('Invalid Play public key encoding')
+            buildConfigField 'String', 'PLAY_PUBLIC_KEY', '"' + billingKey + '"'
+        }
         sponsored {
             dimension 'distribution'
             buildConfigField 'boolean', 'ADS_PREVIEW', 'true'
@@ -79,6 +105,11 @@ android {
                 versionNameSuffix '-ads-test'
             }
         }
+    }
+    sourceSets {
+        // The Play distribution has no advertising SDK or age collection.
+        free.java.srcDir 'src/offline/java'
+        play.java.srcDir 'src/offline/java'
     }
 }
 
@@ -95,6 +126,7 @@ dependencies {
     implementation 'androidx.core:core-ktx:1.16.0'
     implementation 'androidx.appcompat:appcompat:1.7.1'
     implementation 'androidx.activity:activity-ktx:1.10.1'
+    playImplementation 'com.android.billingclient:billing:9.1.0'
     sponsoredImplementation 'com.google.android.gms:play-services-ads:24.9.0'
     sponsoredImplementation 'com.google.android.ump:user-messaging-platform:3.2.0'
     implementation 'com.google.android.material:material:1.5.0'

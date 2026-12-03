@@ -11,6 +11,7 @@ import android.view.KeyEvent
 import android.view.View
 import android.widget.*
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -23,6 +24,10 @@ class MainActivity : AppCompatActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private val policy = AdBreakPolicy(SystemClock.elapsedRealtime())
     private lateinit var ads: AdsController
+    private lateinit var store: StoreController
+    private var pendingExportName: String? = null
+    private val savePng = registerForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { finishExport(it) }
+    private val savePdf = registerForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { finishExport(it) }
     private var animation: LetterAnimationView? = null
     private var page = "welcome"
     private var upper = false
@@ -41,6 +46,8 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(state)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         ads = AdsController(this)
+        store = StoreController(this) { if (page == "pro") showPro() }
+        pendingExportName = state?.getString("pendingExport")
         upper = state?.getBoolean("upper") ?: false
         autoReturn = state?.getBoolean("autoReturn") ?: true
         selected = state?.getString("letter") ?: "a"
@@ -60,6 +67,7 @@ class MainActivity : AppCompatActivity() {
             "animation" -> showLetter(selected)
             "alphabet" -> showAlphabet()
             "words" -> showWords()
+            "daily" -> showDailyPractice()
             "practice" -> showPractice()
             else -> showWelcome()
         }
@@ -115,7 +123,7 @@ class MainActivity : AppCompatActivity() {
             scaleType = ImageView.ScaleType.FIT_CENTER
             contentDescription = "Pequeno príncipe indígena imaginário com caneta e caderno; ilustração original criada com IA."
         }, LinearLayout.LayoutParams(-1, dp(360)))
-        text("Cada letra, um gesto bonito.", 32f, true)
+        text("O traço perfeito é o seu traço.", 32f, true)
         text("Venha aprender a escrever com calma. Observe a caneta, descubra os caminhos da letra cursiva e encontre o seu próprio traço.")
         button("Vamos escrever") { showAlphabet() }
         text("Gratuito • Letras disponíveis offline • Sem conta", 14f)
@@ -125,6 +133,7 @@ class MainActivity : AppCompatActivity() {
         text("Escolha uma letra", 30f, true)
         text("Toque no teclado e acompanhe o movimento da caneta. Cada demonstração dura cerca de quatro segundos.", 16f)
         button("Escrever uma palavra ou meu nome") { showWords() }
+        button("Frase do dia") { showDailyPractice() }
         button(if (upper) "Maiúsculas · mudar para minúsculas" else "Minúsculas · mudar para maiúsculas") {
             upper = !upper; showAlphabet()
         }
@@ -153,6 +162,7 @@ class MainActivity : AppCompatActivity() {
         })
         button("Praticar no papel digital") { showPractice() }
         button("Orientações e privacidade") { showInfo() }
+        if (store.available) button("Área de responsáveis · CallGuide Pro") { parentGate { showPro() } }
     }
     private fun chooseLetter(letter: String) {
         selected = letter
@@ -170,7 +180,7 @@ class MainActivity : AppCompatActivity() {
         fresh("animation"); selected = letter
         text(if (letter.length==1) "O caminho da letra $letter" else "Sua palavra em movimento", 26f, true)
         if (letter.length>1) text(letter, 22f, true)
-        text("↓ Descida: mais pressão · ↑ Subida: traço leve. Observe o alívio da pressão nas curvas e nas saídas.", 15f)
+        text("O traço perfeito é o seu traço. Observe o modelo e escolha um movimento confortável. A espessura da animação é uma simulação visual.", 15f)
         val view = LetterAnimationView(this, letter)
         view.speed = animationSpeed; view.showNumbers = numberedStrokes
         animation = view
@@ -279,6 +289,12 @@ class MainActivity : AppCompatActivity() {
             },LinearLayout.LayoutParams(-1,dp(40)))
         }
         button("Ver animação") { showLetter(selected) }
+        if (store.available) {
+            button(if (store.hasPro) "Salvar exercício em PNG" else "PNG e PDF · Área de responsáveis") {
+                if (store.hasPro) beginExport(trace, false) else parentGate { showPro() }
+            }
+            if (store.hasPro) button("Salvar exercício em PDF") { beginExport(trace, true) }
+        }
         button(if(selected.length>1) "Voltar às palavras" else "Voltar ao alfabeto") {
             if(selected.length>1) showWords() else showAlphabet()
         }
@@ -296,7 +312,7 @@ class MainActivity : AppCompatActivity() {
             contentDescription="Palavra ou frase para escrever, até 32 caracteres"
         }
         root.addView(input,LinearLayout.LayoutParams(-1,-2)); wordInput=input
-        text("Até 32 caracteres. Letras, acentos, ç, números, espaços e os sinais . , - '.",14f)
+        text("Até 32 caracteres. Letras, acentos, ç, números, espaços e os sinais . , - ' ! ?.",14f)
         fun validated():String? = try {
             val drawing=StrokeRepository.drawing(this,input.text.toString())
             input.error=null; wordDraft=drawing.text; drawing.text
@@ -315,12 +331,17 @@ class MainActivity : AppCompatActivity() {
         button("Salvar palavra neste aparelho") {
             validated()?.let { value ->
                 val items=favorites(); items.remove(value); items.add(0,value)
-                prefs.edit().putString("favorites",org.json.JSONArray(items.take(12)).toString()).apply()
+                val limit=if(store.hasPro) 100 else 12
+                if(items.size>limit && items.size>favorites().size) {
+                    Toast.makeText(this,"Limite de $limit palavras. Exclua uma palavra salva para adicionar outra.",Toast.LENGTH_LONG).show()
+                    return@let
+                }
+                prefs.edit().putString("favorites",org.json.JSONArray(items).toString()).apply()
                 hideKeyboard(); showWords()
             }
         }
         text("Sugestões para começar",20f,true)
-        listOf("Olá","João","coração","minha escola").forEach { value ->
+        listOf("Joy!","Olá","João","coração","minha escola").forEach { value ->
             button(value) { input.setText(value); input.setSelection(value.length) }
         }
         val saved=favorites()
@@ -337,18 +358,86 @@ class MainActivity : AppCompatActivity() {
         text("Palavras salvas ficam somente neste aparelho. Os desenhos não são salvos.",14f)
         button("Voltar ao alfabeto") { hideKeyboard(); showAlphabet() }
     }
+    private fun showDailyPractice() {
+        fresh("daily")
+        text("Frase do dia",30f,true)
+        text("Observe, repita e leve seu traço para o papel. As sugestões funcionam offline.",16f)
+        val today=PracticeLibrary.today()
+        text(today,26f,true)
+        button("Observar a frase de hoje") { wordDraft=today; showLetter(today) }
+        button("Praticar a frase de hoje") { selected=today; wordDraft=today; showPractice() }
+        text("Mais palavras para experimentar",20f,true)
+        PracticeLibrary.phrases.filter { it!=today }.forEach { phrase ->
+            button(phrase) { wordDraft=phrase; showLetter(phrase) }
+        }
+        button("Voltar ao alfabeto") { showAlphabet() }
+    }
+
+    private fun parentGate(action:()->Unit) {
+        val first=kotlin.random.Random.nextInt(3,10)
+        val second=kotlin.random.Random.nextInt(3,10)
+        val answer=EditText(this).apply {
+            inputType=android.text.InputType.TYPE_CLASS_NUMBER
+            contentDescription="Resposta para acessar a área de responsáveis"
+        }
+        val dialog=androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle("Área de responsáveis")
+            .setMessage("Para continuar, resolva: $first × $second. A prática gratuita pode continuar sem acessar esta área.")
+            .setView(answer).setNegativeButton("Voltar à prática",null).setPositiveButton("Continuar",null).create()
+        dialog.setOnShowListener {
+            dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                if(answer.text.toString().toIntOrNull()==first*second) { dialog.dismiss(); action() }
+                else answer.error="Confira a resposta e tente novamente."
+            }
+        }
+        dialog.show()
+    }
+
+    private fun showPro() {
+        fresh("pro")
+        text("CallGuide Pro",30f,true)
+        text("Recursos opcionais para quem quer guardar e imprimir seus exercícios. Todas as letras, palavras e a prática atual continuam gratuitas.",16f)
+        text("• Salvar o papel digital em PNG ou PDF.\n• Guardar até 100 palavras favoritas neste aparelho.\n• Compra única, sem assinatura e sem anúncios.",18f)
+        text(store.message,16f)
+        if(!store.hasPro) store.offer?.let { offer -> button("Comprar uma vez por ${offer.price}") { store.purchase() } }
+        button("Restaurar compras") { store.restore() }
+        text("Use a mesma conta Google da compra para restaurar em outro aparelho Android. Os exercícios permanecem locais. O preço final é confirmado pelo Google Play.",14f)
+        button("Continuar praticando") { showAlphabet() }
+    }
+
+    private fun beginExport(trace:TraceView,pdf:Boolean) {
+        if(!store.hasPro) return
+        try {
+            PracticeExport.pending(this,pendingExportName)?.delete()
+            pendingExportName=PracticeExport.prepare(this,trace,selected,pdf).name
+            if(pdf) savePdf.launch("CallGuide-meu-traco.pdf") else savePng.launch("CallGuide-meu-traco.png")
+        } catch(_:Exception) {
+            PracticeExport.pending(this,pendingExportName)?.delete(); pendingExportName=null
+            Toast.makeText(this,"Não foi possível preparar o arquivo. Tente novamente com o papel visível.",Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun finishExport(uri:android.net.Uri?) {
+        try {
+            val saved=PracticeExport.save(this,pendingExportName,uri)
+            if(uri!=null) Toast.makeText(this,if(saved) "Exercício salvo no local escolhido." else "Não foi possível salvar. Tente novamente.",Toast.LENGTH_LONG).show()
+        } catch(_:Exception) {
+            Toast.makeText(this,"Não foi possível salvar no local escolhido. Tente outro local.",Toast.LENGTH_LONG).show()
+        } finally { pendingExportName=null }
+    }
     private fun showInfo() {
         fresh("info")
         text("Escrever com cuidado", 28f, true)
         text("Apoie os pés e o antebraço, mantenha os ombros relaxados e evite apertar a caneta. Faça pausas. As letras são modelos para explorar, e não um padrão obrigatório.")
         text("Privacidade", 24f, true)
-        text("As letras, palavras e desenhos funcionam no aparelho. O app não pede conta, não envia os traçados e não salva o papel digital. Se você tocar em Salvar palavra, ela fica somente neste aparelho e pode ser excluída na área de palavras. A faixa etária, quando perguntada, só permanece na memória desta sessão.")
+        text("As letras, palavras e desenhos funcionam no aparelho. O app não pede conta própria e não envia os traçados ao desenvolvedor. As palavras favoritas ficam somente neste aparelho e podem ser excluídas na área de palavras. O papel digital não é salvo automaticamente. Arquivos que você exportar ficam no local escolhido; um serviço de nuvem escolhido por você tem sua própria política. A faixa etária, quando perguntada, só permanece na memória desta sessão.")
+        if(store.available) text("As compras opcionais são processadas pelo Google Play. O app guarda no aparelho o comprovante assinado para restaurar o Pro e usá-lo offline. Não há envio de desenhos ou palavras ao serviço de compras.")
         text(if (BuildConfig.ADS_ENABLED) "Publicidade entre lições para maiores de 18 anos. A rede Google AdMob pode processar IP, dados técnicos e interações. O app não solicita anúncios para menores ou idade não informada. Em versões debug, todos os anúncios são de teste." else "Esta versão gratuita não contém SDK de publicidade nem solicita anúncios.")
         text("Contato: sidiney@edu.univali.br", 16f)
         button("Ler política de privacidade completa") {
             startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(BuildConfig.PRIVACY_POLICY_URL)))
         }
-        button("Opções de privacidade dos anúncios") { ads.privacyOptions() }
+        if(BuildConfig.ADS_ENABLED) button("Opções de privacidade dos anúncios") { ads.privacyOptions() }
         button("Voltar ao alfabeto") { showAlphabet() }
     }
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -369,6 +458,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         if (::ads.isInitialized) ads.resume()
+        if (::store.isInitialized) store.resume()
         if (resumeAnimation && animation?.paused == true) animation?.togglePause()
         if (resumeReturn && page == "animation") {
             completionScheduled = true; handler.postDelayed(returnToAlphabet, 1300L)
@@ -376,13 +466,14 @@ class MainActivity : AppCompatActivity() {
         resumeAnimation = false; resumeReturn = false
     }
     override fun onDestroy() {
-        handler.removeCallbacksAndMessages(null); animation?.stop(); ads.destroyView(); super.onDestroy()
+        handler.removeCallbacksAndMessages(null); animation?.stop(); ads.destroyView(); store.close(); super.onDestroy()
     }
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString("wordDraft",wordInput?.text?.toString() ?: wordDraft)
         outState.putFloat("speed",animationSpeed); outState.putBoolean("numbers",numberedStrokes)
         outState.putString("page", page); outState.putString("letter", selected)
         outState.putBoolean("upper", upper); outState.putBoolean("autoReturn", autoReturn)
+        outState.putString("pendingExport",pendingExportName)
         super.onSaveInstanceState(outState)
     }
 }
