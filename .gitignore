@@ -18,3 +18,7 @@ local.properties
 *.jks
 *.keystore
 /keystore.properties
+*.p12
+*.pfx
+credenciais-envio.txt
+CallGuide_Chave_Upload_BACKUP_PRIVADO.zip

@@ -4,7 +4,7 @@ Registro de 30 de novembro de 2026. Base do código: `source/2.1.0`, commit `14a
 
 ## Atualização de cadastro — 3 de dezembro de 2026
 
-A conta pessoal Letra Perfeita foi criada. O Play Console informou o envio do recibo da taxa de registro. O e-mail público foi verificado e o titular confirmou a declaração de não comerciante. A primeira publicação será educativa e gratuita; monetização e recebimentos ficam para avaliação futura. O botão Criar app permanece indisponível até concluir as verificações de identidade, acesso a Android real e telefone. A assinatura de upload do AAB também permanece pendente.
+A conta pessoal Letra Perfeita foi criada. O Play Console informou o envio do recibo da taxa de registro. O e-mail público foi verificado e o titular confirmou a declaração de não comerciante. A primeira publicação será educativa e gratuita; monetização e recebimentos ficam para avaliação futura. O acesso a um Android real foi verificado. Os documentos de identidade foram enviados e permanecem em análise pelo Google; o botão Criar app e a verificação do telefone continuam bloqueados. Uma nova chave de upload foi criada com autorização do titular, e o AAB foi assinado e verificado. Configurar Play App Signing e registrar o certificado de upload continuam pendentes até a liberação da conta. Consulte [o registro da assinatura](SIGNING_RELEASE.md).
 
 Os resultados técnicos abaixo são os do registro de 30/11/2026; as atualizações posteriores de metadados e documentação não alteram o binário nem representam uma nova execução dos testes.
 
@@ -40,8 +40,8 @@ Os 35 avisos de lint incluem recursos não utilizados, sugestões KTX, strings n
 
 | Dependência | Próxima verificação |
 | --- | --- |
-| Cadastro | Conta criada e termos aceitos; concluir identidade, acesso a Android real e verificação do telefone |
-| Assinatura oficial | Usar a chave de upload do responsável e decidir a continuidade do APK antigo com Play App Signing |
+| Cadastro | Conta criada, termos aceitos e Android verificado; aguardar análise da identidade pelo Google e liberação da verificação do telefone |
+| Assinatura de envio | AAB assinado com nova chave de upload e integridade verificada; configurar Play App Signing, registrar o certificado e decidir a continuidade do APK antigo antes do envio |
 | Produto Pro (fase futura) | Não ativar neste lançamento gratuito. Reavaliar enquadramento, produto, preço, chave pública e testes antes de cobrar |
 | Recebimentos (fase futura) | Não configurar neste lançamento gratuito; reavaliar quando houver decisão de monetizar |
 | Compra licenciada | Testar aprovação, cancelamento, recusa, pendência, confirmação, restauração e reembolso pela faixa Play |
