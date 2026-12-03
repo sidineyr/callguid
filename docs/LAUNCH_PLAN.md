@@ -4,6 +4,12 @@ Sidiney Rodrigues | 30 de novembro de 2026 | Proposta inicial
 
 **O traço perfeito é o seu traço.** Um ateliê de caligrafia em português para observar o gesto da escrita, escrever palavras próprias e praticar offline. A marca de divulgação é Letra Perfeita; Joy! é sua vinheta. Preços, conversão e metas abaixo são hipóteses de trabalho, sem promessa de receita.
 
+## Decisão para o lançamento inicial
+
+**Decisão de lançamento — 3 de dezembro de 2026:** publicar primeiro como aplicativo educativo gratuito, com o nome público **Letra Perfeita**. O titular confirmou o status **não comerciante** no Play Console. A monetização será reavaliada em uma etapa futura: não ativar produtos, preços, anúncios ou a oferta Pro neste lançamento. Antes de qualquer atividade comercial futura, revisar o enquadramento da conta e as exigências aplicáveis do Google.
+
+As projeções e opções comerciais a seguir permanecem como estudo para uma fase posterior. Elas não autorizam ativar cobrança nem substituem a decisão acima.
+
 ## 1. Oferta e preço
 
 | Oferta | Preço proposto no Brasil | Conteúdo | Situação |
@@ -40,8 +46,8 @@ Fórmula: instalações novas × conversão × preço × (1 - comissão). O paga
 | Categoria | Educação |
 | Idioma inicial | Português do Brasil |
 | Descrição curta | Veja o traço das letras, escreva seu nome e pratique caligrafia offline. |
-| Desenvolvedor | Sidiney Rodrigues |
-| Suporte do app | sidiney@edu.univali.br, sujeito à confirmação de funcionamento e acesso |
+| Desenvolvedor (nome público) | Letra Perfeita |
+| Suporte do app | sidiney@edu.univali.br, verificado no cadastro público em 03/12/2026 |
 | Site | https://sidineyr.github.io/callguid/ |
 | Privacidade | https://sidineyr.github.io/callguid/privacy/ |
 

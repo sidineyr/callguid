@@ -7,6 +7,8 @@ Ateliê de caligrafia em português, com palavras animadas e prática offline. *
 - [Minuta da política de privacidade 2.3](docs/PRIVACY.md)
 - [Registro de validação e pendências](docs/VALIDATION.md)
 
+**Decisão de lançamento — 3 de dezembro de 2026:** publicar primeiro como aplicativo educativo gratuito, com o nome público **Letra Perfeita**. O titular confirmou o status **não comerciante** no Play Console. A monetização será reavaliada em uma etapa futura: não ativar produtos, preços, anúncios ou a oferta Pro neste lançamento. Antes de qualquer atividade comercial futura, revisar o enquadramento da conta e as exigências aplicáveis do Google.
+
 ## Experiência
 
 52 letras maiúsculas/minúsculas, acentos, ç, números, palavras/frases de até 32 caracteres, animação com pausa e três velocidades, modelo, traços numerados, papel digital, cores, espessura, borracha, desfazer e 12 favoritas. A preparação 2.3 acrescenta frases offline por data do aparelho e pontuação !/?, incluindo Joy!. O conteúdo é inspirado na fonte autoral Sidiney Caligrafia Refinada, preservada no histórico do projeto. A espessura demonstrada é uma simulação visual: não mede força do dedo nem corrige a escrita.
@@ -32,7 +34,9 @@ JDK 17 completo, SDK Android 36 e Build Tools 36.0.0. O wrapper usa Gradle 8.11.
 
 O APK de debug usa `com.sidineyr.callguide.preview`, para coexistir com o aplicativo oficial. O AAB de release usa `com.sidineyr.callguide`. Sem variáveis de assinatura, o bundle é **não assinado e não serve para envio**.
 
-## Preparar a compra e a assinatura
+## Assinatura de envio e monetização futura
+
+A assinatura oficial de upload é necessária mesmo no lançamento gratuito. A configuração de compras abaixo descreve uma etapa futura; manter a oferta Pro oculta nesta primeira publicação.
 
 No ambiente de build, definir `CALLGUIDE_PLAY_PUBLIC_KEY` com a chave pública de licenciamento do app obtida no Play Console. Ela não é uma chave privada nem uma credencial de conta de serviço. Criar/ativar o produto não consumível `callguide_pro_lifetime` na mesma conta e pacote. Sem essa configuração, não anunciar o Pro disponível.
 

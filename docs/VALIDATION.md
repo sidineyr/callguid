@@ -2,6 +2,12 @@
 
 Registro de 30 de novembro de 2026. Base do código: `source/2.1.0`, commit `14a04e8f7b31cbee312d2e54c2cde8d25fd0bd66`. Candidata em `release/play-store-2.3`. Publicação e cobrança na loja ainda não concluídas.
 
+## Atualização de cadastro — 3 de dezembro de 2026
+
+A conta pessoal Letra Perfeita foi criada. O Play Console informou o envio do recibo da taxa de registro. O e-mail público foi verificado e o titular confirmou a declaração de não comerciante. A primeira publicação será educativa e gratuita; monetização e recebimentos ficam para avaliação futura. O botão Criar app permanece indisponível até concluir as verificações de identidade, acesso a Android real e telefone. A assinatura de upload do AAB também permanece pendente.
+
+Os resultados técnicos abaixo são os do registro de 30/11/2026; as atualizações posteriores de metadados e documentação não alteram o binário nem representam uma nova execução dos testes.
+
 ## Concluído localmente
 
 | Verificação | Resultado |
@@ -34,10 +40,10 @@ Os 35 avisos de lint incluem recursos não utilizados, sugestões KTX, strings n
 
 | Dependência | Próxima verificação |
 | --- | --- |
-| Cadastro | Confirmar e-mails/contatos, identidade, termos e pagamento da conta no Google |
+| Cadastro | Conta criada e termos aceitos; concluir identidade, acesso a Android real e verificação do telefone |
 | Assinatura oficial | Usar a chave de upload do responsável e decidir a continuidade do APK antigo com Play App Signing |
-| Produto Pro | Criar/ativar o produto, configurar preço/países e chave pública; recompilar com código maior se o 4 já tiver sido enviado |
-| Recebimentos | Configurar perfil de comerciante, dados fiscais, conta bancária e verificação dos repasses |
+| Produto Pro (fase futura) | Não ativar neste lançamento gratuito. Reavaliar enquadramento, produto, preço, chave pública e testes antes de cobrar |
+| Recebimentos (fase futura) | Não configurar neste lançamento gratuito; reavaliar quando houver decisão de monetizar |
 | Compra licenciada | Testar aprovação, cancelamento, recusa, pendência, confirmação, restauração e reembolso pela faixa Play |
 | PDF no Android | Executar o teste instrumentado e abrir/imprimir o PDF em aparelho real |
 | Interface | Celular pequeno, tablet, rotação, caneta/dedo, retomada, fonte ampliada e TalkBack |
