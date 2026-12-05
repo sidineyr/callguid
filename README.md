@@ -2,6 +2,10 @@
 
 Aprenda o movimento das letras cursivas e pratique no papel digital. Aplicativo Android gratuito, offline e sem anúncios, para crianças e adultos.
 
+## Publicação na Google Play
+
+A publicação na Google Play aguarda autorização do Google. Os arquivos Android e desktop disponíveis nesta página são distribuídos pelo GitHub; não representam uma publicação aprovada na loja. A espera pela autorização não retira o CallGuide da seleção de projetos educacionais.
+
 ## Site do projeto
 
 [Conheça o CallGuide](https://sidineyr.github.io/callguid/) · [Download oficial do APK 2.1](https://github.com/sidineyr/callguid/releases/download/v2.1.0/CallGuide-2.1.apk)
