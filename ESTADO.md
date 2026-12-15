@@ -6,19 +6,19 @@ Publicar o aplicativo de caligrafia na Google Play.
 
 ## Feito
 
-O README separa a distribuição pelo GitHub da publicação na loja.
+Teste interno confirmado no Play Console. Cinco de onze tarefas concluídas. Contato e site HTTPS publicados, categoria Educação salva para revisão.
 
 ## Pendente
 
-Validar a política de privacidade, o pacote de teste e as traduções.
+Concluir a ficha, público-alvo, segurança dos dados e declarações de governo, finanças e saúde.
 
 ## Bloqueado
 
-Aprovação pública ainda sem comprovação.
+O teste fechado exige concluir a configuração. A produção exige pelo menos 12 testadores por 14 dias.
 
 ## Próximo passo
 
-Conferir a faixa de teste no Play Console.
+Conferir a política da versão em teste e finalizar a ficha multilíngue.
 
 ## Links
 
