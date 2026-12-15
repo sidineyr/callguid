@@ -1,10 +1,12 @@
-# CallGuide — Letras Cursivas
+# Letra Perfeita · CallGuide
 
 Aprenda o movimento das letras cursivas e pratique no papel digital. Aplicativo Android gratuito, offline e sem anúncios, para crianças e adultos.
 
 ## Publicação na Google Play
 
-A publicação na Google Play aguarda autorização do Google. Os arquivos Android e desktop disponíveis nesta página são distribuídos pelo GitHub; não representam uma publicação aprovada na loja. A espera pela autorização não retira o CallGuide da seleção de projetos educacionais.
+Letra Perfeita é o nome do desenvolvedor na loja. O aplicativo aparece no Play Console como **CallGuide: Caligrafia Cursiva**. O código continua em `sidineyr/callguid`.
+
+Em 15/12/2026, a versão 2.3.1 (código 5) está em teste interno. A faixa fechada Alpha está em rascunho, sem link de adesão confirmado. O APK 2.1 abaixo é uma distribuição anterior e não inscreve ninguém no teste.
 
 ## Site do projeto
 
