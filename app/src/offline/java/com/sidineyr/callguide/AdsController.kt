@@ -4,7 +4,7 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
-/** Free builds have no ads SDK, internet permission, or advertising identifier. */
+/** Shared offline distributions have no advertising SDK or advertising identifier. */
 class AdsController(private val activity: AppCompatActivity) {
     fun setAdult(adult: Boolean) = Unit
     fun canShow() = false

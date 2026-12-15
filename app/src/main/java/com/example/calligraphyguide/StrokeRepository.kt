@@ -19,8 +19,9 @@ object StrokeRepository {
                 }
             })
         }
-        cached = result
-        return result
+        val complete=result+Punctuation.glyphs
+        cached = complete
+        return complete
     }
     fun drawing(context: Context, text: String) = WordComposer.compose(text, glyphs(context))
 }

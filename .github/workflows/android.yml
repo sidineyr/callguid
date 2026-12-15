@@ -1,7 +1,6 @@
 name: Android CI
 
-# The repository runner is currently unavailable before any build step starts.
-# Keep CI opt-in while local debug builds remain the supported test path.
+# Keep builds manual and artifacts short-lived.
 on:
   workflow_dispatch:
 
@@ -18,19 +17,30 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
+      - name: Install Android build packages
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Make Gradle executable
         run: chmod +x gradlew
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v4
-      - name: Run unit tests
-        run: ./gradlew testFreeDebugUnitTest --no-daemon --stacktrace
-      - name: Build debug APK
-        run: ./gradlew assembleFreeDebug assembleSponsoredDebug bundleFreeRelease --no-daemon --stacktrace
+      - name: Validate authored letter trajectories
+        run: python3 scripts/validate-strokes.py
+      - name: Run tests and Android lint
+        run: ./gradlew testFreeDebugUnitTest testPlayDebugUnitTest lintPlayRelease --no-daemon --stacktrace
+      - name: Build preview APK and unsigned Play bundle
+        run: ./gradlew assembleFreeDebug bundlePlayRelease --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: callguide-debug
+          name: callguide-2.3-preview-and-unsigned-bundle
+          retention-days: 2
           path: |
             app/build/outputs/apk/free/debug/app-free-debug.apk
-            app/build/outputs/apk/sponsored/debug/app-sponsored-debug.apk
-            app/build/outputs/bundle/freeRelease/app-free-release.aab
+            app/build/outputs/bundle/playRelease/app-play-release.aab
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: callguide-validation-reports
+          retention-days: 2
+          path: |
+            app/build/reports/tests/
+            app/build/reports/lint-results-playRelease.html
