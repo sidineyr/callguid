@@ -1,5 +1,7 @@
 # Letra Perfeita · CallGuide
 
+**Produto em teste interno.** Para praticar a direção do traço, observe uma letra, desenhe e compare as duas formas. A versão da loja ainda não está aberta ao público.
+
 Aprenda o movimento das letras cursivas e pratique no papel digital. Aplicativo Android gratuito, offline e sem anúncios, para crianças e adultos.
 
 ## Publicação na Google Play
@@ -79,7 +81,7 @@ O arquivo está preservado no histórico do próprio repositório. Depois de bai
 
 Este APK não contém SDK de anúncios e não solicita permissão de acesso à internet. Não exige cadastro, não envia desenhos ou palavras e não salva o papel digital. Apenas as palavras que você decidir salvar ficam no armazenamento privado do aplicativo; elas podem ser excluídas na área de palavras. O backup automático está desativado. O link da política de privacidade abre no navegador do usuário.
 
-Suporte: **sidiney@edu.univali.br**. Política: [privacidade do CallGuide](https://sidineyr.github.io/callguide/privacy/).
+Política: [privacidade do CallGuide](https://sidineyr.github.io/callguide/privacy/).
 
 ## Sobre esta distribuição
 
