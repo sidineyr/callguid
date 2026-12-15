@@ -16,15 +16,18 @@ adb('shell','am','force-stop','com.sidineyr.callguide');adb('shell','monkey','-p
 shot('01-inicio.png','Página inicial do CallGuide 2.1')
 # Match actual accessibility hierarchy, not assumed screen coordinates.
 click('practice_button|Vamos escrever|Começar|Praticar|Iniciar');shot('02-pratica.png','Alfabeto para escolher uma letra')
+# Open instructions from the alphabet, not from the paper screen.
+adb('shell','input','keyevent','4');time.sleep(2)
+adb('shell','input','swipe','500','1500','500','450','550');time.sleep(1)
+click('guide_button|Aprender a técnica|Orienta|Guia|Como escrever')
+shot('05-orientacoes.png','Orientações do aplicativo')
+adb('shell','am','force-stop','com.sidineyr.callguide')
+adb('shell','monkey','-p','com.sidineyr.callguide','-c','android.intent.category.LAUNCHER','1')
+time.sleep(7)
+click('practice_button|Vamos escrever|Começar|Praticar|Iniciar')
 click('Praticar no papel digital')
 shot('03-papel.png','Papel digital antes de escrever')
 adb('shell','input','swipe','420','940','660','1140','700');shot('04-traco.png','Prática com um traço desenhado no emulador')
-# Return to a known start state regardless of the practice navigation stack.
-adb('shell','am','force-stop','com.sidineyr.callguide')
-adb('shell','monkey','-p','com.sidineyr.callguide','-c','android.intent.category.LAUNCHER','1')
-time.sleep(5)
-adb('shell','input','swipe','500','1500','500','450','550');time.sleep(1)
-click('guide_button|Aprender a técnica|Orienta|Guia|Como escrever');shot('05-orientacoes.png','Orientações do aplicativo')
-
+shots.sort(key=lambda item:item['file'])
 assert len(shots)==5 and len({hashlib.sha256((out/s['file']).read_bytes()).hexdigest() for s in shots})==5,'Duplicate screenshots'
 (out/'manifest.json').write_text(json.dumps(shots,ensure_ascii=False))
