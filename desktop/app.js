@@ -84,9 +84,17 @@ function validate() {
     $('error').textContent=error.message; $('error').hidden=false; $('word').setAttribute('aria-invalid','true');$('word').focus();return null;
   }
 }
+function canReplaceModel() {
+  return !pad.strokeCount || confirm('Preparar outro modelo vai limpar o desenho atual. Continuar?');
+}
+function chooseWord(word) {
+  if(!canReplaceModel()) return false;
+  $('word').value=word;
+  return prepare(true);
+}
 function prepare(force=false) {
   const next=validate();if(!next) return false;
-  if(!force && pad.strokeCount && !confirm('Preparar outro modelo vai limpar o desenho atual. Continuar?')) return false;
+  if(!force && !canReplaceModel()) return false;
   drawing=next; $('word').value=drawing.text;updateCount();$('modelTitle').textContent=drawing.text;
   $('zoom').value='100';$('pan').value='0';pad.zoom=1;pad.panX=0;
   pad.setModel(drawing);setupAnimation();return true;
@@ -109,7 +117,7 @@ function showFavorites() {
   if(!favorites.length) { const p=document.createElement('p');p.className='hint';p.textContent='Suas palavras vão aparecer aqui.';$('favorites').append(p); }
   favorites.forEach((word,index)=>{
     const row=document.createElement('div'),choose=document.createElement('button'),remove=document.createElement('button');
-    choose.textContent=word;choose.title=word;choose.onclick=()=>{$('word').value=word;prepare();};
+    choose.textContent=word;choose.title=word;choose.onclick=()=>chooseWord(word);
     remove.textContent='×';remove.setAttribute('aria-label','Excluir palavra '+word);
     remove.onclick=()=>{favorites.splice(index,1);persist();};row.append(choose,remove);$('favorites').append(row);
   });
@@ -118,7 +126,7 @@ function keyboard() {
   $('alphabet').replaceChildren();$('lower').setAttribute('aria-pressed',!upper);$('upper').setAttribute('aria-pressed',upper);
   for(const raw of 'abcdefghijklmnopqrstuvwxyz') {
     const letter=upper?raw.toUpperCase():raw,b=document.createElement('button');b.textContent=letter;
-    b.setAttribute('aria-label','Preparar letra '+letter);b.onclick=()=>{$('word').value=letter;if(prepare()) {setTab(false);play(true);}};$('alphabet').append(b);
+    b.setAttribute('aria-label','Preparar letra '+letter);b.onclick=()=>{if(chooseWord(letter)) {setTab(false);play(true);}};$('alphabet').append(b);
   }
 }
 $('prepare').onclick=()=>{if(prepare()) setTab(false);};$('word').oninput=updateCount;
@@ -140,7 +148,10 @@ $('about').onclick=()=>$('aboutDialog').showModal();$('closeAbout').onclick=$('c
 document.addEventListener('visibilitychange',()=>{if(document.hidden) stop();});
 document.addEventListener('keydown',event=>{
   if(event.target.matches('input,textarea,select')||event.ctrlKey||event.metaKey||event.altKey||$('aboutDialog').open) return;
-  if(/^[a-z]$/i.test(event.key)) { $('word').value=upper?event.key.toUpperCase():event.key.toLowerCase();if(prepare()){setTab(false);play(true);} }
+  if(/^[a-z]$/i.test(event.key)) {
+    const letter=upper?event.key.toUpperCase():event.key.toLowerCase();
+    if(chooseWord(letter)){setTab(false);play(true);}
+  }
 });
 keyboard();showFavorites();prepare(true);
 
@@ -169,6 +180,12 @@ window.callGuideSelfTest=async()=>{
       }
     }
     stroke('mouse');assert(pad.strokeCount===1,'Mouse drawing');
+    const ask=window.confirm;
+    try {
+      window.confirm=()=>false;
+      $('alphabet').firstElementChild.click();
+      assert($('word').value==='João'&&pad.strokeCount===1,'Cancelling a letter keeps the word and drawing');
+    } finally { window.confirm=ask; }
     $('undo').click();assert(pad.strokeCount===0,'Undo');
     $('device').value='pen';$('device').dispatchEvent(new Event('change'));stroke('mouse',2);assert(pad.strokeCount===0,'Pen-only mode rejects mouse');
     stroke('pen',3);assert(pad.strokeCount===1,'Pen pointer input');
